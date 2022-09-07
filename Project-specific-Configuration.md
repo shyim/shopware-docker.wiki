@@ -37,11 +37,11 @@ To get XDebug started debugging, you need to enable it using the Chrome Extensio
 
 Create a `php.ini` file in your project root with your configuration and restart swdc with `swdc down && swdc up`
 
-## Installing custom PHP extensions
+## Custom DockerFile build processes
 
 Swdc currently supports a custom [Dockerfile](https://docs.docker.com/engine/reference/builder/) build process, but only within the app container of a given project.
 
-*Sample:*
+### Installing Docker PHP extensions (sample):
 
 ```
 FROM ghcr.io/shyim/shopware-docker/6/nginx:php74
