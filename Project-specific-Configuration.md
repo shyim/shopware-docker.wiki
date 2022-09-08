@@ -59,8 +59,8 @@ Here we will follow a tutorial for custom WSL xdebug configuration with the `ngi
 1. `cd ~/Code/[project_directory]`
 2. `mkdir .swdc`
 3. `nano .swdc/Dockerfile`
-4. Copy this [xdebug config](reference/WSL/xdebug.ini) to `.swdc/xdebug.ini`. You can use `curl -sSL [file_raw_url] > .swdc/Dockerfile`
-5. Copy [this Dockerfile](reference/WSL/Dockerfile) to `.swdc/Dockerfile`: `curl -sSL [file_raw_url] > .swdc/Dockerfile`
+4. Copy this [xdebug config](###xdebug.ini) to `.swdc/xdebug.ini`. You can use `curl -sSL [file_raw_url] > .swdc/Dockerfile`
+5. Copy [this Dockerfile](###dockerfile) to `.swdc/Dockerfile`: `curl -sSL [file_raw_url] > .swdc/Dockerfile`
 6. Run `swdc up`. You will see your custom build commands run within the output of the `up` command
 
 **N.B:** You can configure your Dockerfile how you like, but make sure to always specify the `FROM [image_name]` clause at the top of the Dockerfile. You can find this image name with `docker ps -a` (shows all pulled containers)
@@ -84,3 +84,32 @@ build:
 ```
 
 On the next run, `swdc up` will take this configuration and run that. Tip: You can use `swdc up --build` to let the build step rebuilt always
+
+##Resources
+###xdebug.ini
+```
+xdebug.remote_host=host.docker.internal
+xdebug.remote_enable=1
+xdebug.remote_autostart=0
+#xdebug.remote_connect_back=1
+xdebug.remote_port=9000
+xdebug.remote_log=/tmp/xdebug.log
+xdebug.idekey=PHPSTORM
+#xdebug.profiler_enable=0
+xdebug.profiler_enable_trigger=1
+xdebug.profiler_output_dir="/tmp/xdebug"
+xdebug.profiler_output_name = "cachegrind.out.%R.%t"
+xdebug.auto_trace=0
+xdebug.trace_enable_trigger=1
+xdebug.trace_output_dir="/var/www/html/traces"
+xdebug.trace_output_name="trace.%R.%t"
+xdebug.show_mem_delta=1
+```
+###DockerFile
+```
+FROM ghcr.io/shyim/shopware-docker/6/nginx:php74-xdebug
+
+RUN apk add bash nano busybox-extras
+RUN mv /usr/local/etc/php/conf.d/xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini.default
+COPY xdebug.ini /usr/local/etc/php/conf.d/xdebug.ini
+```
