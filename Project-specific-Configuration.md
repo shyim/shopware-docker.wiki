@@ -85,8 +85,8 @@ build:
 
 On the next run, `swdc up` will take this configuration and run that. Tip: You can use `swdc up --build` to let the build step rebuilt always
 
-##Resources
-###xdebug.ini
+## Resources
+### xdebug.ini
 ```
 xdebug.remote_host=host.docker.internal
 xdebug.remote_enable=1
@@ -105,7 +105,7 @@ xdebug.trace_output_dir="/var/www/html/traces"
 xdebug.trace_output_name="trace.%R.%t"
 xdebug.show_mem_delta=1
 ```
-###DockerFile
+### DockerFile
 ```
 FROM ghcr.io/shyim/shopware-docker/6/nginx:php74-xdebug
 
