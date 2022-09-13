@@ -6,3 +6,4 @@
 - [Default services and credentials](https://github.com/shyim/shopware-docker/wiki/Default-services)
 - [PhpStorm Setup](https://github.com/shyim/shopware-docker/wiki/PhpStorm-Setup)
 - [FAQ](https://github.com/shyim/shopware-docker/wiki/FAQ)
+- [Rufus Setup](https://github.com/shyim/shopware-docker/wiki/Rufus-Setup)
