@@ -1,6 +1,6 @@
 # Rufus Setup
 
-> This is only for internal Shopware Employees
+> This is only needed for Shopware internals
 
 It is highly recommended to clone a new Shopware 6 Repository for Rufus only, as it changes your entire Installation. 
 
